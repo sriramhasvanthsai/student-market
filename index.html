@@ -275,14 +275,6 @@ function go(){
   listen("ratings",function(a){ratings={};a.forEach(function(x){var id=x.id;delete x.id;ratings[id]=x})});
   listen("requests",function(a){requests={};a.forEach(function(x){requests[x.id]=x});diffReq(requests)});
 }
-function load(){
-  if(!window.claude||!claude.use){setNote("Preview mode: items are only visible to you.");render();return}
-  Promise.all([claude.use("db"),claude.use("user")]).then(function(r){
-    db=r[0];var user=r[1];
-    if(!db){setNote("Preview mode: sign in to share items with other students.");render();return}
-    if(user&&user.id){user.id().then(function(id){myId=id||"local";go()}).catch(go)}else go();
-  }).catch(function(){setNote("Preview mode: items are only visible to you.");render()});
-}
 render();load();
 </script>
 </body>
